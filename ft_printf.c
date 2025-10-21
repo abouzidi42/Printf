@@ -6,7 +6,7 @@
 /*   By: anis <anis@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 21:40:18 by anis              #+#    #+#             */
-/*   Updated: 2025/10/20 23:57:57 by anis             ###   ########.fr       */
+/*   Updated: 2025/10/21 09:59:30 by anis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,9 +63,9 @@ int	ft_printf(const char *str, ...)
 	if (!str)
 		return (0);
 	va_start(args, str);
-	i = -1;
+	i = 0;
 	count = 0;
-	while (str[++i])
+	while (str[i])
 	{
 		if (str[i] == '%' && str[i + 1])
 			tmp = formatspecifier(str[++i], &args);
@@ -74,6 +74,7 @@ int	ft_printf(const char *str, ...)
 		if (tmp == -1)
 			return (va_end(args), -1);
 		count += tmp;
+		i++;
 	}
 	va_end(args);
 	return (count);
